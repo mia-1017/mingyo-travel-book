@@ -1,1 +1,7 @@
-# mingyo-travel-book
+# 민교의 여행책자
+
+사진과 손글씨로 기록한 9페이지 고성 여행책자입니다.
+
+[여행책자 보기](https://mia-1017.github.io/mingyo-travel-book/)
+
+좌우 버튼, 키보드 방향키, 모바일 스와이프로 책장을 넘길 수 있습니다.
