@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fff39a">
+  <meta name="description" content="사진과 손글씨로 만드는 나만의 9페이지 여행책자. 편집하고, 저장하고, 책처럼 넘겨 보세요.">
+  <title>민교의 여행책자 · TRIP NOTE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="/" aria-label="TRIP NOTE 편집기"><span class="brand-icon">▤</span><span>TRIP NOTE<small>민교의 여행책자</small></span></a>
+    <div class="header-center"><span id="saveStatus" role="status">책자를 불러오는 중</span></div>
+    <div class="header-actions">
+      <button id="exportEditorButton" class="button ghost" data-icon="download" hidden>편집파일 저장</button>
+      <button id="exportViewerButton" class="button ghost" data-icon="download" hidden>웹페이지 내보내기</button>
+      <button id="previewButton" class="button ghost" data-icon="eye">미리보기</button>
+      <button id="saveButton" class="button primary" data-icon="book">저장하고 보기</button>
+      <button id="editButton" class="button primary" data-icon="edit" hidden>편집하기</button>
+    </div>
+  </header>
+
+  <div class="editor-shell">
+    <aside class="pages-sidebar" aria-label="페이지 목록">
+      <div class="sidebar-title"><h1>나의 페이지</h1><span>9 PAGES</span></div>
+      <p class="sidebar-hint">작은 순간들을 한 장씩.</p>
+      <nav id="pageList" class="page-list" aria-label="책자 페이지"></nav>
+      <div class="page-order"><button id="pageUp" aria-label="현재 페이지를 앞으로 이동" data-icon="up"></button><span>페이지 순서 바꾸기</span><button id="pageDown" aria-label="현재 페이지를 뒤로 이동" data-icon="down"></button></div>
+    </aside>
+
+    <main class="workspace">
+      <div class="workspace-top">
+        <div class="breadcrumb"><span id="pageNumber">01</span><span class="separator">/</span><span id="pageName">표지</span><span class="tag">여행 스크랩북</span></div>
+        <div class="history-actions"><button id="undoButton" title="실행 취소 (⌘Z)" aria-label="실행 취소" data-icon="undo"></button><button id="redoButton" title="다시 실행 (⌘⇧Z)" aria-label="다시 실행" data-icon="redo"></button><button id="helpButton" title="사용 방법" aria-label="사용 방법" data-icon="help"></button></div>
+      </div>
+      <div class="insert-toolbar" aria-label="요소 추가">
+        <button id="addText" data-icon="text">글상자</button><button id="addPhoto" data-icon="image">사진 넣기</button><span class="toolbar-divider"></span><button id="addNote" data-icon="note">메모지</button><button id="addHighlight" data-icon="highlight">형광펜</button><button id="addSticker" data-icon="star">스티커</button>
+      </div>
+      <div class="stage-area" id="stageArea">
+        <div class="book-frame" id="bookFrame">
+          <div class="book" id="book" aria-label="여행책자 편집 영역" tabindex="0"></div>
+        </div>
+      </div>
+      <div class="book-navigation">
+        <button id="prevButton" class="nav-button" aria-label="이전 페이지" data-icon="left"></button>
+        <div class="page-indicator"><strong id="currentPage">01</strong><span>/ 09</span></div>
+        <button id="nextButton" class="nav-button" aria-label="다음 페이지" data-icon="right"></button>
+      </div>
+      <p class="workspace-hint" id="workspaceHint">글은 두 번 클릭해서 수정하고, 요소는 드래그해서 옮겨보세요.</p>
+      <div class="viewer-thumbnails" id="viewerThumbnails" aria-label="페이지 바로가기"></div>
+    </main>
+
+    <aside class="inspector" aria-label="편집 설정">
+      <div class="inspector-heading"><h2 id="inspectorTitle">페이지 꾸미기</h2><button id="deselectButton" aria-label="선택 해제" data-icon="close" hidden></button></div>
+      <div id="pageSettings">
+        <label class="field">페이지 이름<input id="pageLabelInput" maxlength="40" placeholder="페이지 이름"></label>
+        <div class="field"><span>페이지 배치</span><div class="layout-options">
+          <button data-layout="photo-left" title="왼쪽 사진 · 오른쪽 글"><span class="layout-pic"></span><span class="layout-lines"></span><small>사진 + 글</small></button>
+          <button data-layout="photo-right" title="왼쪽 글 · 오른쪽 사진"><span class="layout-lines"></span><span class="layout-pic"></span><small>글 + 사진</small></button>
+          <button data-layout="two-photos" title="사진 두 장"><span class="layout-pic"></span><span class="layout-pic"></span><small>사진 2장</small></button>
+          <button data-layout="scrap" title="자유로운 스크랩 배치"><span class="layout-scrap">Aa <i>▧</i></span><small>스크랩</small></button>
+        </div></div>
+        <div class="field"><span>왼쪽 종이 색</span><div id="leftColors" class="swatches"></div></div>
+        <div class="field"><span>오른쪽 종이 색</span><div id="rightColors" class="swatches"></div></div>
+        <div class="divider"></div>
+        <div class="tip-card"><span class="tip-star">✳</span><strong>완벽하지 않아도 좋아요.</strong><p>사진 한 장, 짧은 문장 하나.<br>여행의 조각을 자유롭게<br>붙여보세요.</p></div>
+        <div class="save-note">저장한 책자는 다른 기기에서도<br>이 주소로 다시 열 수 있어요.</div>
+      </div>
+      <div id="elementSettings" hidden>
+        <label class="field" id="textField">글 내용<textarea id="textInput" rows="5" placeholder="이 순간의 이야기를 적어보세요"></textarea></label>
+        <div id="typographySettings">
+          <label class="field">글꼴<select id="fontInput"><option value="hand">손글씨</option><option value="marker">굵은 마커</option><option value="sans">깔끔한 글씨</option><option value="serif">책 속의 글씨</option></select></label>
+          <div class="field-row"><label class="field">크기<input id="sizeInput" type="number" min="12" max="180"></label><label class="field">글자 색<input id="colorInput" type="color"></label></div>
+          <div class="align-options"><button data-align="left" aria-label="왼쪽 정렬" data-icon="alignLeft"></button><button data-align="center" aria-label="가운데 정렬" data-icon="alignCenter"></button><button data-align="right" aria-label="오른쪽 정렬" data-icon="alignRight"></button></div>
+        </div>
+        <div id="photoSettings" hidden><button id="replacePhoto" class="button full" data-icon="image">사진 바꾸기</button><label class="field">사진 맞춤<select id="fitInput"><option value="cover">프레임 채우기</option><option value="contain">사진 전체 보이기</option></select></label></div>
+        <label class="field" id="fillField">배경 색<input id="fillInput" type="color"></label>
+        <label class="field">기울기 <span id="rotationValue">0°</span><input id="rotationInput" type="range" min="-25" max="25" step="1"></label>
+        <div class="field-row"><label class="field">너비<input id="widthInput" type="number" min="30" max="1000"></label><label class="field">높이<input id="heightInput" type="number" min="20" max="680"></label></div>
+        <div class="field"><span>겹치는 순서</span><div class="layer-actions"><button id="sendBack">뒤로</button><button id="bringFront">앞으로</button></div></div>
+        <div class="divider"></div>
+        <div class="element-actions"><button id="duplicateElement" class="button" data-icon="copy">복제</button><button id="deleteElement" class="button danger" data-icon="trash">삭제</button></div>
+      </div>
+      <div class="inspector-footer"><button id="downloadBackup" data-icon="download">백업</button><button id="restoreBackup" data-icon="upload">불러오기</button></div>
+    </aside>
+  </div>
+  <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+  <input type="file" id="backupInput" accept="application/json,.json" hidden>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <dialog id="helpDialog"><button class="dialog-close" aria-label="닫기" data-icon="close"></button><span class="dialog-label">MAKE IT YOURS</span><h2>여행을 한 권에 담는 법</h2><ol><li><strong>페이지를 골라요.</strong><p>왼쪽에서 편집할 페이지를 선택하세요.</p></li><li><strong>사진과 글을 붙여요.</strong><p>위쪽 도구로 요소를 추가하고, 사진 파일을 책자 위로 끌어와도 돼요.</p></li><li><strong>마음에 드는 자리에 놓아요.</strong><p>드래그로 이동, 오른쪽 아래 점으로 크기 조절.<br>글은 두 번 클릭하거나 오른쪽 입력칸에서 수정하세요.</p></li><li><strong>저장하고, 넘겨보세요.</strong><p>‘저장하고 보기’를 누르면 완성된 책자로 열려요.<br>키보드 좌우 키나 스와이프로 넘길 수 있어요.</p></li></ol><button class="button primary full dialog-close">내 여행책자 만들기</button></dialog>
+  <dialog id="restoreDialog"><h2>백업을 불러올까요?</h2><p>현재 편집 중인 9페이지가 백업 내용으로 바뀝니다.<br>서버의 책자는 저장 버튼을 누를 때 바뀌어요.</p><div class="dialog-actions"><button class="button" id="cancelRestore">취소</button><button class="button primary" id="confirmRestore">불러오기</button></div></dialog>
+  <script src="/defaults.js"></script>
+  <script src="/page-turn.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

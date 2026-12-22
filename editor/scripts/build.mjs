@@ -1,0 +1,16 @@
+import fs from 'node:fs/promises';
+let html=await fs.readFile('src/index.html','utf8');
+const css=await fs.readFile('src/style.css','utf8');
+const app=await fs.readFile('src/app.js','utf8');
+const pageTurn=await fs.readFile('src/page-turn.js','utf8');
+const local=await fs.readFile('src/local-storage.js','utf8');
+const defaults=await fs.readFile('src/defaults.js','utf8');
+html=html.replace('<link rel="stylesheet" href="/style.css">',()=>'<style>'+css+'</style>');
+html=html.replace('<script src="/defaults.js"></script>',()=>'<script id="trip-boot">window.TRIP_NOTE_LOCAL=true;window.TRIP_NOTE_FILE_ID="trip-note-first";window.TRIP_NOTE_BUNDLED_AT=0;</script>\n<script>'+defaults+'</script>\n<script>'+local+'</script>');
+html=html.replace('<script src="/app.js"></script>',()=>'<script>'+app+'</script>');
+html=html.replace('<script src="/page-turn.js"></script>',()=>'<script>'+pageTurn+'</script>');
+html=html.replace('href="/" aria-label="TRIP NOTE 편집기"','href="#" aria-label="TRIP NOTE 편집기"');
+html=html.replace('저장한 책자는 다른 기기에서도<br>이 주소로 다시 열 수 있어요.','작업을 이어가려면 ‘편집파일 저장’.<br>완성본은 ‘웹페이지 내보내기’로<br>사진까지 담아 저장하세요.');
+html=html.replace('서버의 책자는 저장 버튼을 누를 때 바뀌어요.','현재 내용은 실행 취소로 되돌릴 수 있어요.');
+await fs.mkdir('outputs',{recursive:true});await fs.writeFile('outputs/TRIP_NOTE_Editor.html',html);
+console.log('Created outputs/TRIP_NOTE_Editor.html');
