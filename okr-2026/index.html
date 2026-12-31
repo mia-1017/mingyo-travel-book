@@ -24,30 +24,54 @@ nav{justify-content:flex-start;flex-wrap:wrap;margin-bottom:35px}.files{display:
 .wait{display:grid;place-items:start center;padding-top:9%;background:#f2f4f8;color:#69778d;font:bold 6cqw monospace}
 #blog{background:#fff}#viewer:has(#blog:not([hidden])) #label{display:none}
 #stage{container-type:size}#playKH{position:absolute;left:calc(50% + min(.73cqw,1.3cqh));top:calc(50% - min(16.4cqw,29.1cqh));width:min(31.7cqw,56.36cqh);height:min(29.5cqw,52.45cqh);border-radius:10px}#playKH:hover{box-shadow:0 0 0 4px #244bd6}#playKH span{position:absolute;top:104%;left:0;width:100%;color:#19293e;font-size:min(1.65cqw,2.93cqh)}#tray{z-index:2}
+
+.naverLogo{background:#e2f8eb;display:grid;place-items:center}
+.naverLogo b{background:#03c75a;color:#fff;display:grid;place-items:center;border-radius:23%;width:23%;aspect-ratio:1;font:1000 min(6vw,72px) Arial}
+.naverLogo .tag{background:#006d37}
+#naverLink{background:#087b40;padding:9px 14px;border-radius:10px;font-size:15px;white-space:nowrap}
+#slide{touch-action:pan-y pinch-zoom}
+@media(max-width:850px){
+#app{width:92%}main{padding:22px 0}header,footer{height:60px}
+.hero h1{font-size:clamp(30px,8.5vw,44px)}.hero p{font-size:14px}
+.grid{gap:23px 4%;margin-top:30px}.desc{font-size:clamp(10px,5.8cqw,15px);letter-spacing:-.045em;white-space:nowrap}
+nav button,#bar button,#naverLink{min-height:42px;display:grid;place-items:center;padding:6px 10px}
+nav{margin-bottom:22px;gap:5px}#bar{padding:4px 2%;flex-wrap:nowrap}#tools{font-size:13px;white-space:nowrap}
+#naverLink{font-size:13px}.files{margin:21px 0;gap:15px}.card strong{font-size:17px;padding:14px 16px}
+.naverLogo b{font-size:11vw}.folder:hover,.card:hover{transform:none}
+}
+@media(max-width:560px){
+#bar .fs{display:none}#bar button,#naverLink{padding:6px 8px}#tools button{min-width:39px}
+.files:has(.naverLogo) .naverLogo{aspect-ratio:3.6}.naverLogo b{width:16%;font-size:9vw}
+nav{display:grid;grid-template-columns:repeat(3,1fr)}nav button{font-size:14px}
+}
+@media(max-height:480px) and (orientation:landscape){#bar{padding:1px 2%}#bar button,#naverLink{min-height:34px}#label{display:none}}
 </style>
 <div id="app"><header><button class="logo" onclick="home()"><span class="mark">✳</span> OKR TRIP &nbsp;/&nbsp; 2026</button><button class="pill fs" onclick="full()">⛶　전체 화면</button></header><main></main><footer><span id="hint"></span><strong>2026　/　TRAVEL NOTES</strong></footer></div>
-<section id="viewer" hidden><div id="bar"><button onclick="closeView()">‹ 자료 목록</button><b id="label"></b><div id="tools"></div><button class="fs" onclick="full()">⛶　전체 화면</button></div><div id="stage"><img id="slide" hidden alt="발표 슬라이드"><button id="playKH" hidden onclick="playKHVideo()"><span>▶ 영상 재생　00:45</span></button><video controls playsinline hidden></video><iframe title="민교의 여행책자" hidden></iframe><iframe id="editor" title="여행책자 템플릿" hidden></iframe><iframe id="blog" title="좋아하는 것 눌러 담기" hidden></iframe><div id="tray" hidden></div></div></section>
+<section id="viewer" hidden><div id="bar"><button onclick="closeView()">‹ 자료 목록</button><b id="label"></b><div id="tools"></div><a id="naverLink" hidden href="https://blog.naver.com/r-evolution/224517563956" target="_blank" rel="noopener noreferrer">블로그 ↗</a><button class="fs" onclick="full()">⛶　전체 화면</button></div><div id="stage"><img id="slide" hidden alt="발표 슬라이드"><button id="playKH" hidden onclick="playKHVideo()"><span>▶ 영상 재생　00:45</span></button><video controls playsinline hidden></video><iframe title="민교의 여행책자" hidden></iframe><iframe id="editor" title="여행책자 템플릿" hidden></iframe><iframe id="blog" title="좋아하는 것 눌러 담기" hidden></iframe><div id="tray" hidden></div></div></section>
 <script>
 const $=s=>document.querySelector(s),main=$('main'),viewer=$('#viewer'),slide=$('#slide'),video=$('video'),book=$('iframe'),editorFrame=$('#editor'),blogFrame=$('#blog'),tray=$('#tray'),tools=$('#tools')
-const people=['박나현','정수현','정다슬','송민교','정희망','우소정','장진화','이경헌'],desc=['영상 2편 · 유튜브 링크','PDF 7장 · 영상 1편','PPT 13장 · 영상 1편','고성 여행책자 · 템플릿','도쿄 · PPT 10장','경주 · PPT 10장 및 영상','블로그 발표 · 15장면','타이베이 · PDF 10장 및 영상'],covers=['v2','v3','d1','book/assets/photo-2f01b2f65525e9bf','h2','w4','blog','k1'],colors=['#ffb199,#e07a59','#a8caff,#608ede','#ffda70,#e7a32c','#a1dfc8,#4ca689','#c9bcff,#9079de','#f9bbd2,#d7789d','#a9dcdF,#4fa2ac','#ffc48c,#e2924d']
+const naver=$('#naverLink')
+if(!document.fullscreenEnabled)document.querySelectorAll('.fs').forEach(b=>b.hidden=true)
+const people=['박나현','정수현','정다슬','송민교','정희망','우소정','장진화','이경헌'],desc=['영상 2편 · 유튜브 링크','PDF 7장 · 영상 1편','PPT 13장 · 영상 1편','고성 여행책자 · 템플릿','도쿄 · PPT 10장','경주 · PPT 10장 및 영상','발표 15장면 · 블로그','타이베이 · PDF 10장 및 영상'],covers=['v2','v3','d1','book/assets/photo-2f01b2f65525e9bf','h2','w4','blog','k1'],colors=['#ffb199,#e07a59','#a8caff,#608ede','#ffda70,#e7a32c','#a1dfc8,#4ca689','#c9bcff,#9079de','#f9bbd2,#d7789d','#a9dcdF,#4fa2ac','#ffc48c,#e2924d']
 const data=[
 [['영상 01 · 00:27','v1','MP4'],['영상 02 · 01:46','v2','MP4'],['유튜브 쇼츠','v1','YouTube ↗','https://www.youtube.com/shorts/naC1MM67b0c'],['유튜브 전체 영상','v2','YouTube ↗','https://www.youtube.com/watch?v=NHsH1xHDiwQ']],
 [['클래식 이즈 더 베스트','s','PDF · 7장',7],['전체 영상 · 01:04','v3','MP4']],
 [['엄마와 함께한 제주 여행','d','PPT · 13장',13],['전체 영상 · 04:48','v4','MP4']],
-[['민교의 고성 여행책자','book','TRIP NOTE · 9쪽'],['여행책자 템플릿','editor','편집하기']],[['기획자가 되기 위한 뜻깊은 여행','h','PPT · 10장',10]],[['나의 경주여행기','w','PPT · 10장',10],['경주 여행 영상 · 00:24','gyeongju','MP4']],[['좋아하는 것 눌러 담기','blog','HTML · 15장면']],[['타이베이 · 감각의 수집','k','PDF · 10장',10],['에필로그 영상 · 00:45','kh','MP4']]]
+[['민교의 고성 여행책자','book','TRIP NOTE · 9쪽'],['여행책자 템플릿','editor','편집하기']],[['기획자가 되기 위한 뜻깊은 여행','h','PPT · 10장',10]],[['나의 경주여행기','w','PPT · 10장',10],['경주 여행 영상 · 00:24','gyeongju','MP4']],[['좋아하는 것 눌러 담기','blog','HTML · 15장면'],['블로그','naver','NAVER',naver.href]],[['타이베이 · 감각의 수집','k','PDF · 10장',10],['에필로그 영상 · 00:45','kh','MP4']]]
 const links=[['Pages 원본 저장 ↓','links.pages'],['PDF 원본 열기 ↗','2026okr.pdf'],['PPTX 원본 저장 ↓','original.pptx'],['온라인 여행책자 ↗','https://mia-1017.github.io/mingyo-travel-book/']]
 let who=-1,key='',count=0,pos={s:0,d:0,h:0,w:0,k:0},times={}
 function home(){
-who=-1;$('#hint').textContent='폴더를 클릭하거나 숫자 키 1–8로 발표자를 선택하세요.'
+window.scrollTo(0,0);who=-1;$('#hint').textContent=matchMedia('(pointer:coarse)').matches?'폴더를 누르고 슬라이드를 좌우로 밀어 보세요.':'폴더를 클릭하거나 숫자 키 1–8로 발표자를 선택하세요.'
 main.innerHTML=`<div class="hero"><h1><b>2026 OKR</b> 발표회</h1><p>발표자 폴더에서 원하는 자료를 골라 열어 보세요.</p>
 <svg class="flight" viewBox="0 0 420 132" fill="none"><path d="M8 99C113 75 97 10 162 27S217 122 169 95 247 17 303 55" stroke="#244bd6" stroke-width="2.5" stroke-dasharray="7 7"/><g fill="#244bd6"><circle cx="8" cy="99" r="6"/><path d="M298 47L406 8 354 107 338 70 389 23 329 62Z"/><path d="M331 68L332 94 342 83Z"/></g><path fill="#ffa940" d="M66 9Q69 30 88 31Q69 34 66 54Q63 34 44 31Q63 30 66 9"/></svg></div><div class="grid">`+people.map((n,i)=>`<button class="folder" style="--c:${colors[i].split(',')[0]};--dark:${colors[i].split(',')[1]}" onclick="folder(${i})"><span class="back"></span><span class="paper"></span>${`<img class="photo"  src="assets/${covers[i]}.${i===3?'webp':'jpg'}" alt="">`}<span class="front"><span class="num">NO. 0${i+1}</span><span class="arrow">↗</span><span class="name">${n}</span><span class="desc">${desc[i]}</span></span></button>`).join('')+'</div>'}
 function folder(i){
-who=i;$('#hint').textContent='Esc로 처음 화면으로 돌아갑니다.'
+who=i;$('#hint').textContent=matchMedia('(pointer:coarse)').matches?'위쪽 이름을 누르면 발표자를 바꿀 수 있어요.':'Esc로 처음 화면으로 돌아갑니다.'
 main.innerHTML='<nav><button onclick="home()">‹ 처음으로</button>'+people.map((n,j)=>`<button class="${i===j?'active':''}" onclick="folder(${j})">${n}</button>`).join('')+'</nav><h1>'+people[i]+'</h1><div class="files">'+data[i].map(([name,k,type,x],j)=>{
+if(k==='naver')return `<a class="card" href="${x}" target="_blank" rel="noopener noreferrer" aria-label="블로그"><span class="thumb naverLogo"><b>N</b><span class="tag">NAVER</span></span><strong><small>↗</small>블로그</strong></a>`
 let out=typeof x==='string',deck=typeof x==='number',tag=out?'a':'button'
 return `<${tag} class="card" ${out?'target="_blank" rel="noopener" href="'+x+'"':'onclick="show('+j+')"'}><span class="thumb">${out?'<span style="display:grid;height:100%;place-items:center;background:#282933"><span style="background:#f22;border-radius:15px;padding:12px 25px;color:white;font-size:22px">▶</span></span>':'<img alt="" src="assets/'+k+(deck?pos[k]:'')+'.jpg">'}<span class="tag">${type==='MP4'?'▶　':''}${type}${deck&&pos[k]?'　· '+(pos[k]+1)+'장부터':''}</span></span><strong><small>${out?'↗':'→'}</small>${name}</strong></${tag}>`}).join('')+'</div><div class="links">'+(i>=4?(i===6?'<a href="assets/blog.html" target="_blank" rel="noopener">새 창에서 발표하기 ↗</a>':''):`<a href="${i===3?'':'assets/'}${links[i][1]}" ${i===0||i===2?'download':'target="_blank" rel="noopener"'}>${links[i][0]}</a>`)+(i===3?'<a href="https://mia-1017.github.io/mingyo-travel-book/editor/outputs/TRIP_NOTE_Editor.html" target="_blank" rel="noopener">온라인 템플릿 ↗</a><a href="https://github.com/mia-1017/mingyo-travel-book" target="_blank" rel="noopener">GitHub ↗</a>':'')+'</div>';window.scrollTo(0,0)}
 function show(j){
-let [title,k,t,x]=data[who][j];key=k;count=x||0;viewer.hidden=false;$('#app').hidden=true;$('#label').textContent=people[who]+'　/　'+title;tools.innerHTML=''
+let [title,k,t,x]=data[who][j];naver.hidden=k!=="blog";key=k;count=x||0;viewer.hidden=false;$('#app').hidden=true;$('#label').textContent=people[who]+'　/　'+title;tools.innerHTML=''
 if(count){slide.hidden=false;tools.innerHTML='<button onclick="move(-1)" id="prev" aria-label="이전">←</button><span id="page"></span><button onclick="move(1)" id="next" aria-label="다음">→</button><button onclick="overview()">모아보기</button>';move(0)}
 else if(k==='blog'){blogFrame.hidden=false;blogFrame.src='assets/blog.html';tools.innerHTML='<button onclick="blogMove(-1)">←</button><span id="bp">1 / 15</span><button onclick="blogMove(1)">→</button>';blogFrame.onload=()=>blogFrame.focus()}
 else if(k==='editor'){editorFrame.hidden=false;if(!editorFrame.getAttribute('src'))editorFrame.src='assets/editor.html';editorFrame.focus()}
@@ -64,7 +88,7 @@ function closeView(){khBtn.hidden=true;if(!blogFrame.hidden){blogFrame.hidden=tr
 function move(d){pos[key]=Math.min(count-1,Math.max(0,pos[key]+d));let n=pos[key];khBtn.hidden=!(key==='k'&&n===8);let clip=key==='w'&&n===1;slide.hidden=clip;video.hidden=!clip;if(clip){video.src='assets/gyeongju.mp4';video.play().catch(()=>{})}else video.pause();slide.src='assets/'+key+n+'.jpg';$('#page').textContent=(n+1)+' / '+count;$('#prev').disabled=!n;$('#next').disabled=n===count-1;tray.hidden=true;tools.lastElementChild.textContent='모아보기';if(n+1<count)new Image().src='assets/'+key+(n+1)+'.jpg'}
 function overview(){if(key==='k'&&!video.hidden)move(0);tray.hidden=!tray.hidden;tools.lastElementChild.textContent=tray.hidden?'모아보기':'닫기';if(!tray.hidden)tray.innerHTML=Array.from({length:count},(_,i)=>`<button class="${pos[key]===i?'current':''}" onclick="move(${i-pos[key]})"><img src="assets/${key+i}.jpg" alt="">${i+1}</button>`).join('')}
 slide.onclick=e=>move(e.clientX<innerWidth/2?-1:1);slide.onmousemove=e=>slide.style.cursor=e.clientX<innerWidth/2?'w-resize':'e-resize'
-let start;slide.ontouchstart=e=>start=e.touches[0].clientX;slide.ontouchend=e=>{let d=start-e.changedTouches[0].clientX;if(Math.abs(d)>45){e.preventDefault();move(Math.sign(d))}}
+let start;slide.ontouchstart=e=>start=e.touches[0].clientX;slide.ontouchend=e=>{let d=start-e.changedTouches[0].clientX;if(Math.abs(d)>45){if(e.cancelable)e.preventDefault();move(Math.sign(d))}}
 function full(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen()}
 document.onfullscreenchange=()=>document.querySelectorAll('.fs').forEach(el=>el.textContent=document.fullscreenElement?'⛶　화면 축소':'⛶　전체 화면')
 document.onkeydown=e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;let k=e.key;if(count&&key==='k'&&pos.k===8&&tray.hidden){
@@ -75,5 +99,5 @@ if(viewer.hidden&&/^[1-8]$/.test(k))folder(+k-1)
 if(!blogFrame.hidden&&['ArrowLeft','ArrowRight'].includes(k))blogMove(k==='ArrowLeft'?-1:1);if(!book.hidden&&k.startsWith('Arrow')){book.contentWindow.postMessage(k,'*');book.focus()}
 if(count){let d={ArrowLeft:-1,ArrowRight:1,PageUp:-1,PageDown:1,Home:-count,End:count,' ':1}[k];if(typeof d==='number'){e.preventDefault();move(d)}}}
 window.onmessage=e=>{if(e.source===blogFrame.contentWindow&&!blogFrame.hidden){if(e.data==='leave')closeView();else if(e.data?.blogPage)$('#bp').textContent=e.data.blogPage+' / 15'}if(e.source===book.contentWindow&&e.data==='leave'&&!book.hidden)closeView()}
-home()
+home();if(location.hash==='#jinhwa')folder(6)
 </script></html>
